@@ -9,10 +9,15 @@ For real, I don't have a simple idea to make under the deadline that I can ship 
 
 # menu
 1:Annabelle doll's image
+
 2:Outsidious: A more terrifying name than Insidious.
+
 3:Creepy doll: Cute dolls are for cuties, creepy dolls are for your friends.
+
 4:Nun photo
+
 5:Haunted combo: Haunted combo.
+
 
 Most terrifying haunted scary items.
 Exams.
