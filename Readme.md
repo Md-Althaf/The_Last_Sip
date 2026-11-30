@@ -1,5 +1,5 @@
-# Dark_Cafe
-Dark Cafe is a simple ordering system for horror and scary items. Yeah, you can't buy them in real life. Who wants haunted items to be delivered to their home? Who wants haunted and horror items in their house?
+# The_Last_Sip
+The Last Sip is a simple ordering system for horror and scary items. Yeah, you can't buy them in real life. Who wants haunted items to be delivered to their home? Who wants haunted and horror items in their house?
 
 It's just a demo ordering system. Nothing really works here, not even an order confirmation on your email. It's just to satisfy yourself at 3 AM that you have ordered some spooky things.
 
