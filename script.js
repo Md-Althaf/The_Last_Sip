@@ -1,5 +1,15 @@
 
-let menu = [
+import "./Components/NightHeader.js";
+import "./Components/HeroSection.js";
+import "./Components/FoodCard.js";
+import "./Components/MenuSection.js";
+import "./Components/SpecialItem.js";
+import "./Components/AboutSection.js";
+import "./Components/OrderCart.js";
+import "./Components/OrderForm.js";
+import "./Components/OrderPopup.js";
+
+window.menu = [
     { name: "Spooky_cake", price: 189, type: "food", img: "images/spooky_cake.jpg", desc: "A big burger with a little attitude." },
     { name: "Spooky Roll", price: 249, type: "food", img: "images/Spooky_roll.jpg", desc: "Cheese, sauce and a crispy base." },
     { name: "Cursed Fries", price: 89, type: "food", img: "images/Curesed_Fries.jpg", desc: "Fries with spicy seasoning." },
@@ -24,104 +34,73 @@ let menu = [
     { name: "Huanted Combo", price: 109, type: "items", img: "images/combo_items.jpg", desc: "Combo of Huanted Items So , u have 100% chance to get possesed" }
 ];
 
-let cart = [];
+window.cart = [];
 
-function showMenu(items) {
+window.showMenu = function(items) {
     let grid = document.getElementById("menu-grid");
+
     grid.innerHTML = "";
 
     items.forEach(function(item) {
-        let realIndex = menu.indexOf(item);
+        let index = window.menu.indexOf(item);
 
         grid.innerHTML += `
-            <div class="food-card">
-                <div class="food-picture">
-    <img src="${item.img}" alt="${item.name}">
-</div>
-                <h3>${item.name}</h3>
-                <p>${item.desc}</p>
-                <div class="food-bottom">
-                    <span class="food-price">₹${item.price}</span>
-                    <button class="add-button" onclick="addToCart(${realIndex})">+ ADD</button>
+            <food-card index="${index}" class="food-card"></food-card>
+        `;
+    });
+};
+
+window.addToCart = function(index) {
+    let item = window.menu[index];
+
+    let found = window.cart.find(function(food) {
+        return food.name === item.name;
+    });
+
+    found ? found.qty++ : window.cart.push({
+        name: item.name,
+        price: item.price,
+        qty: 1
+    });
+
+    window.updateCart();
+};
+
+window.changeQty = function(index, amount) {
+    window.cart[index].qty += amount;
+
+    window.cart = window.cart.filter(function(item) {
+        return item.qty > 0;
+    });
+
+    window.updateCart();
+};
+
+window.updateCart = function() {
+    let cartBox = document.getElementById("cart-items");
+    let subtotal = 0;
+
+    cartBox.innerHTML = "";
+
+    window.cart.forEach(function(item, index) {
+        subtotal += item.price * item.qty;
+
+        cartBox.innerHTML += `
+            <div class="cart-item">
+                <div>
+                    <strong>${item.name}</strong><br>
+                    ₹${item.price} × ${item.qty}
+                </div>
+
+                <div>
+                    <button onclick="changeQty(${index}, -1)">−</button>
+                    <button onclick="changeQty(${index}, 1)">+</button>
                 </div>
             </div>
         `;
     });
-}
 
-function filterMenu(type, button) {
-    document.querySelectorAll(".category").forEach(function(btn) {
-        btn.classList.remove("active");
-    });
-
-    button.classList.add("active");
-
-    if (type === "all") {
-        showMenu(menu);
-    } else {
-        let filtered = menu.filter(function(item) {
-            return item.type === type;
-        });
-
-        showMenu(filtered);
-    }
-}
-
-function addToCart(index) {
-    let item = menu[index];
-    let found = cart.find(function(food) {
-        return food.name === item.name;
-    });
-
-    if (found) {
-        found.qty++;
-    } else {
-        cart.push({
-            name: item.name,
-            price: item.price,
-            qty: 1
-        });
-    }
-
-    updateCart();
-}
-
-function changeQty(index, amount) {
-    cart[index].qty += amount;
-
-    if (cart[index].qty <= 0) {
-        cart.splice(index, 1);
-    }
-
-    updateCart();
-}
-
-function updateCart() {
-    let cartBox = document.getElementById("cart-items");
-    let subtotal = 0;
-
-    if (cart.length === 0) {
-        cartBox.innerHTML = '<p class="empty-cart">Nothing here yet. Go eat something.</p>';
-    } else {
-        cartBox.innerHTML = "";
-
-        cart.forEach(function(item, index) {
-            subtotal += item.price * item.qty;
-
-            cartBox.innerHTML += `
-                <div class="cart-item">
-                    <div>
-                        <strong>${item.name}</strong><br>
-                        ₹${item.price} × ${item.qty}
-                    </div>
-                    <div>
-                        <button onclick="changeQty(${index}, -1)">−</button>
-                        <button onclick="changeQty(${index}, 1)">+</button>
-                    </div>
-                </div>
-            `;
-        });
-    }
+    cartBox.innerHTML = cartBox.innerHTML || '<p class="empty-cart">Nothing here yet. Go eat something.</p>';
 
     let tax = Math.round(subtotal * 0.08);
     let total = subtotal + tax;
@@ -129,9 +108,9 @@ function updateCart() {
     document.getElementById("subtotal-price").innerText = "₹" + subtotal;
     document.getElementById("tax-price").innerText = "₹" + tax;
     document.getElementById("total-price").innerText = "₹" + total;
-}
+};
 
-document.getElementById("order-form").addEventListener("submit", function(event) {
+window.placeOrder = function(event) {
     event.preventDefault();
 
     let name = document.getElementById("customer-name").value.trim();
@@ -139,25 +118,20 @@ document.getElementById("order-form").addEventListener("submit", function(event)
     let location = document.getElementById("table-select").value;
     let error = document.getElementById("form-error");
 
-    if (cart.length === 0) {
-        error.innerText = "Your cart is empty. Add something first!";
-        return;
-    }
+    let valid = window.cart.length > 0 && name && email;
 
-    if (!name || !email) {
-        error.innerText = "Please fill in your details.";
-        return;
-    }
+    error.innerText = [
+        [false, "Your cart is empty. Add something first!"],
+        [!name || !email, "Please fill in your details."]
+    ].find(function(item) {
+        return item[0];
+    })?.[1] || "";
 
-    error.innerText = "";
+    if (!valid) return;
 
-    let subtotal = 0;
-    let itemList = "";
-
-    cart.forEach(function(item) {
-        subtotal += item.price * item.qty;
-        itemList += `<p>${item.name} × ${item.qty}</p>`;
-    });
+    let subtotal = window.cart.reduce(function(sum, item) {
+        return sum + item.price * item.qty;
+    }, 0);
 
     let total = subtotal + Math.round(subtotal * 0.08);
     let orderNumber = Math.floor(Math.random() * 9000) + 1000;
@@ -165,20 +139,21 @@ document.getElementById("order-form").addEventListener("submit", function(event)
     document.getElementById("modal-order-id").innerText = "Order #" + orderNumber;
     document.getElementById("modal-name").innerText = "For: " + name;
     document.getElementById("modal-location").innerText = "Location: " + location;
-    document.getElementById("modal-items-list").innerHTML = itemList;
+
+    document.getElementById("modal-items-list").innerHTML = window.cart.map(function(item) {
+        return `<p>${item.name} × ${item.qty}</p>`;
+    }).join("");
+
     document.getElementById("modal-total").innerText = "Total: ₹" + total;
 
     document.getElementById("confirmation-modal").style.display = "flex";
 
-    cart = [];
-    updateCart();
+    window.cart = [];
+    window.updateCart();
+
     document.getElementById("order-form").reset();
-});
+};
 
-function closeModal() {
+window.closeModal = function() {
     document.getElementById("confirmation-modal").style.display = "none";
-}
-
-showMenu(menu);
-updateCart();
-
+};
