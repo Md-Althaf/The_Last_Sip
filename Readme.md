@@ -28,4 +28,4 @@ HTML, JS, CSS
 ## tutorial
 Common bro, you want a tutorial for this? You really want to order haunted items that will be shipped to your home? Really? And you want a tutorial for a simple ordering system?
 
-**Note for reviewer:** I know the website doesn't look that spooky, but it's the concept that matters, though.
+**Note for reviewer:** I know the website doesn't look that spooky, but it's the concept that matters, though.Well, I reset my PC due to some problems, so I forgot to set up Hacktime and couldn't track the time for almost 3 to 4 hours, which is lost.
