@@ -1,6 +1,5 @@
-
 import "./Components/NightHeader.js";
-import "./Components/HeroSection.js";
+import "./Components/hero-section.js";
 import "./Components/FoodCard.js";
 import "./Components/MenuSection.js";
 import "./Components/SpecialItem.js";
@@ -38,12 +37,10 @@ window.cart = [];
 
 window.showMenu = function(items) {
     let grid = document.getElementById("menu-grid");
-
     grid.innerHTML = "";
 
     items.forEach(function(item) {
         let index = window.menu.indexOf(item);
-
         grid.innerHTML += `
             <food-card index="${index}" class="food-card"></food-card>
         `;
@@ -57,11 +54,15 @@ window.addToCart = function(index) {
         return food.name === item.name;
     });
 
-    found ? found.qty++ : window.cart.push({
-        name: item.name,
-        price: item.price,
-        qty: 1
-    });
+    if (found) {
+        found.qty++;
+    } else {
+        window.cart.push({
+            name: item.name,
+            price: item.price,
+            qty: 1
+        });
+    }
 
     window.updateCart();
 };
@@ -118,16 +119,17 @@ window.placeOrder = function(event) {
     let location = document.getElementById("table-select").value;
     let error = document.getElementById("form-error");
 
-    let valid = window.cart.length > 0 && name && email;
+    if (window.cart.length === 0) {
+        error.innerText = "Your cart is empty. Add something first!";
+        return;
+    }
 
-    error.innerText = [
-        [false, "Your cart is empty. Add something first!"],
-        [!name || !email, "Please fill in your details."]
-    ].find(function(item) {
-        return item[0];
-    })?.[1] || "";
+    if (!name || !email) {
+        error.innerText = "Please fill in your details.";
+        return;
+    }
 
-    if (!valid) return;
+    error.innerText = "";
 
     let subtotal = window.cart.reduce(function(sum, item) {
         return sum + item.price * item.qty;
@@ -145,15 +147,18 @@ window.placeOrder = function(event) {
     }).join("");
 
     document.getElementById("modal-total").innerText = "Total: ₹" + total;
-
     document.getElementById("confirmation-modal").style.display = "flex";
 
     window.cart = [];
     window.updateCart();
-
     document.getElementById("order-form").reset();
 };
 
 window.closeModal = function() {
     document.getElementById("confirmation-modal").style.display = "none";
 };
+
+document.getElementById("order-form").addEventListener("submit", window.placeOrder);
+
+window.showMenu(window.menu);
+window.updateCart();

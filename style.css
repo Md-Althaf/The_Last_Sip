@@ -585,3 +585,49 @@ footer {
         gap: 5px;
     }
 }
+
+
+night-header,
+hero-section,
+menu-section,
+special-item,
+about-section,
+order-cart,
+order-form,
+order-popup {
+    display: block;
+}
+
+.special-section {
+    gap: 25px;
+}
+
+.special-section > div:first-child {
+    max-width: 600px;
+}
+
+.special-section .special-price {
+    font-size: 70px;
+}
+
+.cart-box h3,
+.form-box h3 {
+    font-family: 'Special Elite', cursive;
+    font-size: 24px;
+    color: #ffcf56;
+    margin-top: 0;
+}
+
+@media(max-width: 600px) {
+    .header-right {
+        gap: 15px;
+    }
+
+    .special-section {
+        flex-wrap: wrap;
+    }
+
+    .about-sticker {
+        margin-top: 25px;
+    }
+}
