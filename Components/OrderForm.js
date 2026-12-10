@@ -1,11 +1,11 @@
-
 class OrderForm extends HTMLElement {
     connectedCallback() {
         this.innerHTML = `
-            <section id="order" class="order-form">
-                <h2>PLACE YOUR ORDER</h2>
+            <div class="form-box">
+                <h3>PLACE YOUR ORDER</h3>
 
                 <form id="order-form">
+                    <label for="customer-name">Your name</label>
                     <input
                         type="text"
                         id="customer-name"
@@ -13,6 +13,7 @@ class OrderForm extends HTMLElement {
                         required
                     >
 
+                    <label for="customer-email">Your email</label>
                     <input
                         type="email"
                         id="customer-email"
@@ -20,6 +21,7 @@ class OrderForm extends HTMLElement {
                         required
                     >
 
+                    <label for="table-select">Where should we bring it?</label>
                     <select id="table-select">
                         <option value="Counter Pickup">Counter Pickup</option>
                         <option value="Table 1">Table 1</option>
@@ -36,14 +38,13 @@ class OrderForm extends HTMLElement {
 
                     <p id="form-error"></p>
 
-                    <button type="submit">PLACE ORDER</button>
+                    <button class="order-button" type="submit">
+                        PLACE ORDER
+                    </button>
                 </form>
-            </section>
+            </div>
         `;
-
-        this.querySelector("form").addEventListener("submit", window.placeOrder);
     }
 }
 
 customElements.define("order-form", OrderForm);
-

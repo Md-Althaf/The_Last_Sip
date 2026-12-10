@@ -1,18 +1,26 @@
-
 class MenuSection extends HTMLElement {
     connectedCallback() {
         this.innerHTML = `
-            <section id="menu">
-                <h2>THE MENU</h2>
+            <section id="menu" class="menu-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="small-text">FRESH FROM THE NIGHT SHIFT</p>
+                        <h2>THE <span>MENU</span></h2>
+                    </div>
 
-                <div class="categories">
+                    <p class="menu-note">
+                        Pick something. Don't ask what's inside.
+                    </p>
+                </div>
+
+                <div class="category-list">
                     <button class="category active" data-type="all">ALL</button>
                     <button class="category" data-type="food">FOOD</button>
                     <button class="category" data-type="drinks">DRINKS</button>
                     <button class="category" data-type="items">HAUNTED ITEMS</button>
                 </div>
 
-                <div id="menu-grid"></div>
+                <div class="menu-grid" id="menu-grid"></div>
             </section>
         `;
 
@@ -25,7 +33,6 @@ class MenuSection extends HTMLElement {
                 button.classList.add("active");
 
                 let type = button.dataset.type;
-
                 let items = window.menu.filter(function(item) {
                     return type === "all" || item.type === type;
                 });
@@ -33,8 +40,6 @@ class MenuSection extends HTMLElement {
                 window.showMenu(items);
             });
         });
-
-        window.showMenu(window.menu);
     }
 }
 

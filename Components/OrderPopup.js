@@ -1,9 +1,9 @@
-
 class OrderPopup extends HTMLElement {
     connectedCallback() {
         this.innerHTML = `
-            <div id="confirmation-modal" class="confirmation-modal">
+            <div id="confirmation-modal" class="modal">
                 <div class="modal-box">
+                    <button class="close-modal" id="close-modal">×</button>
                     <h2>ORDER CONFIRMED!</h2>
 
                     <p id="modal-order-id"></p>
@@ -13,13 +13,13 @@ class OrderPopup extends HTMLElement {
                     <div id="modal-items-list"></div>
 
                     <h3 id="modal-total"></h3>
-
-                    <button id="modal-new-order-btn" onclick="closeModal()">
-                        CLOSE
-                    </button>
                 </div>
             </div>
         `;
+
+        this.querySelector("#close-modal").addEventListener("click", function() {
+            window.closeModal();
+        });
     }
 }
 

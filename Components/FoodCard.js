@@ -1,8 +1,9 @@
-
 class FoodCard extends HTMLElement {
     connectedCallback() {
         let index = Number(this.getAttribute("index"));
         let item = window.menu[index];
+
+        if (!item) return;
 
         this.innerHTML = `
             <div class="food-picture">

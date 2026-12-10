@@ -1,20 +1,28 @@
-
 class OrderCart extends HTMLElement {
     connectedCallback() {
         this.innerHTML = `
-            <section class="cart-box">
-                <h2>YOUR ORDER</h2>
+            <div class="cart-box">
+                <h3>YOUR ORDER</h3>
 
                 <div id="cart-items">
                     <p class="empty-cart">Nothing here yet. Go eat something.</p>
                 </div>
 
-                <div class="cart-total">
-                    <p>Subtotal: <span id="subtotal-price">₹0</span></p>
-                    <p>Tax (8%): <span id="tax-price">₹0</span></p>
-                    <h3>Total: <span id="total-price">₹0</span></h3>
+                <div class="total-line">
+                    <span>Subtotal</span>
+                    <span id="subtotal-price">₹0</span>
                 </div>
-            </section>
+
+                <div class="total-line">
+                    <span>Tax (8%)</span>
+                    <span id="tax-price">₹0</span>
+                </div>
+
+                <div class="total-line grand-total">
+                    <span>Total</span>
+                    <span id="total-price">₹0</span>
+                </div>
+            </div>
         `;
     }
 }
